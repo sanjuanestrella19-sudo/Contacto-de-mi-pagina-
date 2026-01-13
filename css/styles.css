@@ -1,0 +1,63 @@
+:root{
+  --accent:#0066cc;
+  --accent-dark:#004a99;
+  --muted:#666;
+  --bg:#f7f9fb;
+  --success:#1b8a3e;
+}
+
+/* Tag selectors (5+): form, label, input, select, textarea, button, header */
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;line-height:1.4;background:var(--bg);color:#111;margin:0;padding:1rem}
+header{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+form{background:#fff;border-radius:10px;padding:1.25rem;box-shadow:0 6px 18px rgba(12,20,30,0.08)}
+label{display:block;font-weight:600;margin-top:.75rem}
+input,select,textarea,button{font:inherit}
+
+/* Class selectors (3+): .container, .form-control, .btn, .form-grid, .form-row */
+.container{max-width:900px;margin:0 auto}
+.profile-header{margin-bottom:12px}
+.avatar{width:64px;height:64px}
+.profile-info h1{margin:0;font-size:1.25rem}
+.contact-form .form-intro{margin:0 0 1rem;color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:1fr;gap:1rem}
+.form-row{display:block}
+.form-control{width:100%;padding:.6rem .75rem;border:1px solid #d7dfe8;border-radius:6px;margin-top:.25rem}
+.hidden{display:none}
+.terms{margin-top:1rem;border:0;padding:0}
+.terms-label{display:flex;align-items:center;gap:.5rem}
+.form-actions{display:flex;gap:.5rem;margin-top:1rem}
+.btn{padding:.6rem .9rem;border-radius:8px;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-dark)}
+.btn-secondary{background:#eef3fb;color:var(--accent);border-color:#d7e6ff}
+.form-status{margin-top:.75rem;font-weight:600}
+
+/* ID selectors (2+): #contact-form, #submit-btn */
+#contact-form{outline:0}
+#submit-btn::after{content:'✓';margin-left:.5rem;opacity:.0;transition:opacity .2s}
+
+/* Visual states: pseudoclasses (2+): :focus, :invalid, :valid, :hover */
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(0,102,204,0.12);border-color:var(--accent)}
+input:invalid,textarea:invalid,select:invalid{border-color:#d9534f;box-shadow:0 0 0 3px rgba(217,83,79,0.06)}
+input:valid,textarea:valid,select:valid{border-color:var(--success)}
+.btn-primary:active{transform:translateY(1px)}
+
+/* Pseudoelements (2+): ::placeholder, ::after */
+input::placeholder,textarea::placeholder{color:#9aa7b2;font-style:italic}
+.btn::after{content:'';display:inline-block}
+
+/* Error message styling */
+.error{color:#d9534f;font-size:.9rem;min-height:1.1rem;display:block;margin-top:.25rem}
+
+/* Responsive layout */
+@media (min-width:720px){
+  .form-grid{grid-template-columns:1fr 1fr}
+  .left-col{padding-right:.5rem}
+  .right-col{padding-left:.5rem}
+}
+
+/* Small accessibility helper */
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);border:0}
+
+/* Success state */
+.sent{color:var(--success)}
